@@ -1,0 +1,70 @@
+<!-- pages/home/home.wxml -->
+<view class="container">
+  <!-- Header -->
+  <view class="header fade-in">
+    <text class="title-large">乡村图录</text>
+    <text class="text-small">遇见中国最美乡村</text>
+  </view>
+
+  <!-- Search Bar -->
+  <view class="search-section fade-in" style="animation-delay: 0.1s;">
+    <view class="search-box">
+      <icon type="search" size="18" />
+      <input placeholder="搜索你向往的村庄..." placeholder-class="placeholder" bindconfirm="onSearch" confirm-type="search" />
+    </view>
+  </view>
+
+  <!-- Quick Actions -->
+  <view class="categories fade-in" style="animation-delay: 0.2s;">
+    <view class="category-item" bindtap="onCategoryTap" data-category="古村落">
+      <view class="icon-circle bg-red">🏮</view>
+      <text>古村落</text>
+    </view>
+    <view class="category-item" bindtap="onCategoryTap" data-category="生态村">
+      <view class="icon-circle bg-green">🍵</view>
+      <text>生态村</text>
+    </view>
+    <view class="category-item" bindtap="onCategoryTap" data-category="民俗文化">
+      <view class="icon-circle bg-orange">🎨</view>
+      <text>民俗文化</text>
+    </view>
+    <view class="category-item" bindtap="onCategoryTap" data-category="自然奇观">
+      <view class="icon-circle bg-blue">🏞️</view>
+      <text>自然奇观</text>
+    </view>
+  </view>
+
+  <!-- Featured Section -->
+  <view class="section fade-in" style="animation-delay: 0.3s;">
+    <view class="section-header">
+      <text class="title-medium">热门推荐</text>
+      <text class="more-link" bindtap="onViewAllTap">查看全部</text>
+    </view>
+    
+    <scroll-view scroll-x class="featured-list">
+      <view class="featured-card" bindtap="goToDetail" data-id="village_001">
+        <view class="card-image-wrap">
+          <image class="card-image" src="/static/images/totoro_village_cover.jpg" mode="aspectFill" />
+          <view class="badge">3D 实景</view>
+        </view>
+        <view class="card-info">
+          <text class="card-title">龙猫村</text>
+          <text class="card-desc">群山环抱，云雾袅绕的世外桃源</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- Stats Section -->
+  <view class="card stats-card fade-in" style="animation-delay: 0.4s;">
+    <view class="stat-item">
+      <text class="stat-num">{{stats.villageCount}}</text>
+      <text class="stat-label">收录乡村</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{stats.provinceCount}}</text>
+      <text class="stat-label">覆盖省份</text>
+    </view>
+  </view>
+</view>
