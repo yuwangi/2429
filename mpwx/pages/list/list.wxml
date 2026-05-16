@@ -1,0 +1,43 @@
+<!-- pages/list/list.wxml -->
+<view class="container">
+  <!-- Search Bar -->
+  <view class="search-section fade-in" style="animation-delay: 0.1s; padding: 0 30rpx 30rpx;">
+    <view class="search-box" style="background: #f5f5f5; border-radius: 40rpx; padding: 15rpx 30rpx; display: flex; align-items: center;">
+      <icon type="search" size="18" color="#999" />
+      <input 
+        style="margin-left: 20rpx; flex: 1; font-size: 28rpx;" 
+        placeholder="搜索村庄名称或地点..." 
+        value="{{searchQuery}}"
+        bindinput="onSearchInput"
+      />
+    </view>
+  </view>
+
+  <view class="list-section">
+    <block wx:if="{{villages.length > 0}}">
+      <block wx:for="{{villages}}" wx:key="id">
+        <view class="card village-card fade-in" style="animation-delay: {{index * 0.1}}s;" bindtap="goToDetail" data-id="{{item.id}}">
+          <image class="village-img" src="{{item.image}}" mode="aspectFill" />
+          <view class="village-info">
+            <view class="row">
+              <text class="village-name">{{item.name}}</text>
+              <text class="tag">{{item.tag}}</text>
+            </view>
+            <text class="village-loc">📍 {{item.location}}</text>
+            <text class="village-brief">{{item.brief}}</text>
+          </view>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty-state fade-in">
+      <icon type="search" size="64" color="#eee" />
+      <text class="empty-text">未找到相关乡村</text>
+      <text class="empty-subtext">尝试换个关键词或重置筛选吧</text>
+      <view class="btn-clear" bindtap="clearFilter">重置筛选</view>
+    </view>
+  </view>
+
+  <view class="load-more" wx:if="{{villages.length > 0}}">
+    <text>已经到底啦 ~</text>
+  </view>
+</view>

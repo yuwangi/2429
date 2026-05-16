@@ -1,0 +1,165 @@
+/* pages/home/home.wxss */
+.header {
+  margin: 40rpx 0;
+}
+
+.search-section {
+  margin-bottom: 50rpx;
+}
+
+.search-box {
+  background: white;
+  height: 90rpx;
+  border-radius: 45rpx;
+  padding: 0 40rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 8rpx 20rpx rgba(0,0,0,0.03);
+}
+
+.search-box input {
+  flex: 1;
+  margin-left: 15rpx;
+  font-size: 28rpx;
+}
+
+.placeholder {
+  color: #ccc;
+}
+
+.categories {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 60rpx;
+}
+
+.category-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.icon-circle {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  margin-bottom: 15rpx;
+  box-shadow: 0 4px 12rpx rgba(0,0,0,0.05);
+}
+
+.category-item text {
+  font-size: 22rpx;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.bg-red { background-color: #FFF5F5; }
+.bg-green { background-color: #F0FFF4; }
+.bg-orange { background-color: #FFFAF0; }
+.bg-blue { background-color: #EBF8FF; }
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25rpx;
+}
+
+.more-link {
+  font-size: 24rpx;
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+.featured-list {
+  white-space: nowrap;
+  margin-left: -30rpx;
+  padding-left: 30rpx;
+  width: auto;
+}
+
+.featured-card {
+  display: inline-block;
+  width: 480rpx;
+  margin-right: 30rpx;
+  background: white;
+  border-radius: 25rpx;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+
+.card-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 300rpx;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  background-color: #eee;
+}
+
+.badge {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+  color: white;
+  font-size: 18rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.card-info {
+  padding: 20rpx;
+}
+
+.card-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 5rpx;
+}
+
+.card-desc {
+  display: block;
+  font-size: 22rpx;
+  color: var(--text-sub);
+}
+
+.stats-card {
+  margin-top: 60rpx;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 40rpx 0;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.stat-label {
+  font-size: 20rpx;
+  color: var(--text-sub);
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 40rpx;
+  background-color: #eee;
+}

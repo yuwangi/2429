@@ -1,0 +1,47 @@
+<!-- pages/index/index.wxml -->
+<view class="detail-container">
+  <canvas type="webgl" id="webgl" bindtouchstart="touchStart" bindtouchmove="touchMove" bindtouchend="touchEnd" style="width: 100vw; height: 60vh;"></canvas>
+  
+  <view class="info-panel fade-in">
+    <view class="pull-bar"></view>
+    <scroll-view scroll-y class="info-scroll">
+      <view class="header-row">
+        <text class="village-name">{{village.name || '正在加载...'}}</text>
+        <view class="share-btn">分享</view>
+      </view>
+      
+      <view class="tags-row">
+        <text class="detail-tag">{{village.category}}</text>
+        <text class="detail-tag">{{village.tag}}</text>
+        <text class="detail-tag">{{village.location}}</text>
+      </view>
+
+      <view class="desc-section">
+        <view class="title-small">乡村概况</view>
+        <text class="desc-text">{{village.description || '加载中...'}}</text>
+      </view>
+
+      <view class="story-section" wx:if="{{village.detailedStory}}">
+        <view class="title-small">历史传说</view>
+        <text class="desc-text">{{village.detailedStory}}</text>
+      </view>
+
+      <view class="hotspots-section" wx:if="{{village.hotspots}}">
+        <view class="title-small">探索点</view>
+        <view class="hotspot-list">
+          <view class="hotspot-item" wx:for="{{village.hotspots}}" wx:key="id" bindtap="onHotspotTap" data-id="{{item.id}}">
+            <text class="hotspot-dot"></text>
+            <text class="hotspot-name">{{item.title}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+    
+  </view>
+
+  <!-- Loading Overlay -->
+  <view class="loading-overlay" wx:if="{{loading}}">
+    <view class="loader"></view>
+    <text>正在加载 3D 场景...</text>
+  </view>
+</view>
